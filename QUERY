@@ -1,0 +1,71 @@
+-- Práctica 15: Consultas de acción en SQL Server 
+-- //////////////////////////////////////////////////////////////////
+/* Consulta A */
+-- En la tabla Pacientes en el campo nombre agrega XX al inicio del nombre de los pacientes de sexo masculino.
+UPDATE Pacientes
+SET NOMBRE = 'XX' + NOMBRE
+WHERE SEXO = 'HOMBRE';
+
+-- //////////////////////////////////////////////////////////////////
+/* Consulta B */
+-- En la tabla médicos en el campo nombre agrega MX al inicio del nombre de los médicos.
+UPDATE Medicos
+SET NOMBRE = 'MX' + NOMBRE;
+
+-- //////////////////////////////////////////////////////////////////
+/* Consulta C */
+-- En la tabla visitas del campo diagnostico elimina el diagnostico Depresion.
+DELETE FROM Visitas
+WHERE DIAGNOSTICO = 'DEPRESION';
+
+-- //////////////////////////////////////////////////////////////////
+/* Consulta D */
+-- Crea una tabla con los campos nombre y sexo de la tabla pacientes donde el sexo sea mujer.
+SELECT NOMBRE, SEXO
+INTO Pacientes_Mujeres 
+FROM Pacientes
+WHERE SEXO = 'MUJER';
+
+-- //////////////////////////////////////////////////////////////////
+/* Consulta E */
+-- Agrega las letras “DEPTO” al inicio del nombre de Departamento cuyo sueldo esta entre 5000 y 5500.
+UPDATE Medicos
+SET DEPARTAMENTO = 'DEPTO' + DEPARTAMENTO
+WHERE SALARIO BETWEEN 5000 AND 5500;
+
+-- //////////////////////////////////////////////////////////////////
+/* Consulta F */
+-- Agrega las letras “MED” al inicio del nombre del médico del departamento que contenga una “M” en el nombre de departamento.
+UPDATE Medicos
+SET NOMBRE = 'MED' + NOMBRE
+WHERE DEPARTAMENTO LIKE '%M%';
+
+-- //////////////////////////////////////////////////////////////////
+/* Consulta G */
+-- Elimina a los médicos que nacieron entre 1963 y 1970.
+DELETE FROM Medicos
+WHERE [FECHA DE NACIMIENTO] BETWEEN '1963-01-01' AND '1970-12-31';
+
+-- //////////////////////////////////////////////////////////////////
+/* Consulta H */
+-- Elimina los pacientes cuyo apellido inicie con G.
+DELETE FROM Pacientes
+WHERE APELLIDOS LIKE 'G%';
+
+-- //////////////////////////////////////////////////////////////////
+/* Consulta I */
+-- Convierte en tabla los resultados de la consulta que muestre la información de los pacientes con fecha de visita en el año 2006.
+SELECT P.*
+INTO Pacientes_Visita_2006 -- ¡Nueva tabla creada!
+FROM Pacientes P
+JOIN Visitas V ON P.[CODIGO DEL PACIENTE] = V.[CODIGO DEL PACIENTE]
+WHERE YEAR(V.[FECHA DE VISITA]) = 2006;
+
+-- //////////////////////////////////////////////////////////////////
+/* Consulta J */
+-- Convierte en tabla los resultados de la consulta que muestre el diagnóstico de los pacientes empiezan con la palabra “An”.
+SELECT V.DIAGNOSTICO
+INTO Diagnostico_An_Pacientes 
+FROM Pacientes P
+JOIN Visitas V ON P.[CODIGO DEL PACIENTE] = V.[CODIGO DEL PACIENTE]
+WHERE P.NOMBRE LIKE 'An%';
